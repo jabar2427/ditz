@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            min-height: 100vh;
+        }
+
+        .bg-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(to bottom, #1a0033 0%, #330066 30%, #ff6b9d 70%, #ffd1dc 100%);
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .bg-scene.active {
+            opacity: 1;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .mountains {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            z-index: 2;
+        }
+
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 250px solid transparent;
+            border-right: 250px solid transparent;
+            border-bottom: 300px solid rgba(139, 69, 19, 0.3);
+        }
+
+        .mountain-1 {
+            left: -100px;
+            border-bottom-color: rgba(139, 69, 19, 0.5);
+        }
+
+        .mountain-2 {
+            left: 20%;
+            border-bottom-color: rgba(160, 82, 45, 0.4);
+            transform: scale(0.8);
+        }
+
+        .mountain-3 {
+            right: 10%;
+            border-bottom-color: rgba(139, 69, 19, 0.6);
+            transform: scale(1.2);
+        }
+
+        .flower-field {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            z-index: 3;
+            background: linear-gradient(to top, rgba(34, 139, 34, 0.4), transparent);
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(135deg, #fff 0%, #ffe4e9 100%);
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.4);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 40px 100px rgba(255, 107, 157, 0.6);
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #ff6b9d;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+            z-index: 3;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffc3dc, #ffb6c1);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter {
+            width: 280px;
+            height: 350px;
+            background: linear-gradient(135deg, #fff 0%, #fff5f7 100%);
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.3);
+            transition: top 1s ease;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid #ffb6c1;
+        }
+
+        .envelope.open .letter {
+            top: -220px;
+        }
+
+        .letter h2 {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 16px;
+            animation: bounce 2s infinite;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-weight: 600;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        .main-content {
+            display: none;
+            text-align: center;
+            color: white;
+            animation: fadeIn 1.5s ease;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart-container {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.8));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            50% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 56px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 5px 15px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #fff 0%, #ffc3dc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 700px;
+            margin: 40px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .message-box p {
+            font-size: 20px;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .flower-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px auto;
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        .flower-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 107, 157, 0.4);
+            border-color: rgba(255, 182, 193, 0.8);
+        }
+
+        .flower-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .flower-card:hover::before {
+            left: 100%;
+        }
+
+        .flower-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .flower-card:hover .flower-photo {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+        }
+
+        .flower-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            margin-top: 10px;
+        }
+
+        .interactive-btn {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border: none;
+            color: white;
+            padding: 18px 50px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.5);
+            transition: all 0.4s ease;
+            font-weight: bold;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.7);
+            background: linear-gradient(135deg, #c44569, #ff6b9d);
+        }
+
+        .wish-container {
+            margin: 50px auto;
+            max-width: 600px;
+        }
+
+        .wish-display {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            min-height: 100px;
+            font-size: 26px;
+            font-style: italic;
+            margin-top: 30px;
+            display: none;
+            animation: slideIn 0.6s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .wish-display.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .floating-petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .petal {
+            position: absolute;
+            animation: petalFall 6s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0.3;
+            }
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.3), rgba(196, 69, 105, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            transition: all 0.4s ease;
+            z-index: 100;
+        }
+
+        .music-control:hover {
+            transform: scale(1.15) rotate(10deg);
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.5), rgba(196, 69, 105, 0.5));
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .bouquet-section {
+            margin: 60px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .bouquet-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+        }
+
+        .big-bouquet {
+            font-size: 120px;
+            animation: bouquetGrow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.6));
+        }
+
+        @keyframes bouquetGrow {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            .message-box { padding: 30px; }
+            .message-box p { font-size: 16px; }
+            .flower-gallery { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .bouquet-title { font-size: 28px; }
+            .big-bouquet { font-size: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-scene" id="bgScene">
+        <div class="stars" id="stars"></div>
+        <div class="mountains">
+            <div class="mountain mountain-1"></div>
+            <div class="mountain mountain-2"></div>
+            <div class="mountain mountain-3"></div>
+        </div>
+        <div class="flower-field"></div>
+    </div>
+
+    <div class="floating-petals" id="floatingPetals"></div>
+    
+    <div class="container">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <div class="letter">
+                        <h2>Untuk Cintaku ❤️</h2>
+                        <p>Di hari istimewa ini, aku telah menyiapkan sesuatu yang spesial untukmu...</p>
+                        <p style="margin-top: 25px; font-style: italic; color: #ff6b9d; font-weight: 600;">✨ Klik amplop ini untuk membuka kejutannya! ✨</p>
+                    </div>
+                </div>
+            </div>
+            <div class="click-hint">👆 Buka Amplop Ini</div>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <div class="heart-container">💝</div>
+            <h1>Selamat Ulang Tahun Sayangku!</h1>
+
+            <div class="message-box">
+                <p>Di hari istimewa ini, aku ingin kamu tahu betapa berartinya kamu dalam hidupku.</p>
+                <p>Setiap momen bersamamu adalah kenangan terindah yang tak akan pernah terlupakan.</p>
+                <p>Kamu adalah alasan di balik senyumku setiap hari, dan aku bersyukur memilikimu.</p>
+                <p>Semoga hari ini dipenuhi dengan kebahagiaan, cinta, dan semua hal indah yang kamu impikan.</p>
+                <p style="font-size: 28px; margin-top: 30px; font-weight: bold;">I Love You Forever! 💕</p>
+            </div>
+
+            <div class="bouquet-section">
+                <div class="bouquet-title">Buket Bunga Spesial Untukmu 💐</div>
+                <div class="big-bouquet">💐</div>
+                <p style="font-size: 18px; margin-top: 20px; color: #fff;">Seindah bunga-bunga ini, begitulah cintaku padamu</p>
+            </div>
+
+            <div class="flower-gallery" id="flowerGallery">
+                <!-- Foto akan dimuat otomatis -->
+            </div>
+
+            <div class="wish-container">
+                <button class="interactive-btn" onclick="showWish()">
+                    Lihat Harapanku Untukmu ✨
+                </button>
+                <div class="wish-display" id="wishDisplay"></div>
+            </div>
+
+            <button class="interactive-btn" onclick="celebrateMore()">
+                Rayakan Lebih Meriah! 🎊
+            </button>
+        </div>
+    </div>
+
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Audio Player (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="laguhbd.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let envelope = document.getElementById('envelope');
+        let envelopeWrapper = document.getElementById('envelopeWrapper');
+        let mainContent = document.getElementById('mainContent');
+        let bgScene = document.getElementById('bgScene');
+        let bgMusic = document.getElementById('bgMusic');
+        let musicPlaying = false;
+        
+        const flowerPhotos = [
+            { url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600&h=600&fit=crop&q=80', name: 'Buket Mawar Pink' },
+            { url: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&h=600&fit=crop&q=80', name: 'Mawar Merah Segar' },
+            { url: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600&h=600&fit=crop&q=80', name: 'Peony Merah Muda' },
+            { url: 'https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=600&h=600&fit=crop&q=80', name: 'Danau & Pegunungan' },
+            { url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=600&fit=crop&q=80', name: 'Hutan Hijau Asri' },
+            { url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=600&fit=crop&q=80', name: 'Gunung Saat Sunrise' },
+            { url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&h=600&fit=crop&q=80', name: 'Pantai Sunset Romantis' },
+            { url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=600&fit=crop&q=80', name: 'Pemandangan Alam' },
+            { url: 'https://images.unsplash.com/photo-1496062031456-07b8f162a322?w=600&h=600&fit=crop&q=80', name: 'Buket Mawar Merah' },
+            { url: 'https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?w=600&h=600&fit=crop&q=80', name: 'Taman Bunga Warna-Warni' },
+            { url: 'https://images.unsplash.com/photo-1487070183336-b863922373d4?w=600&h=600&fit=crop&q=80', name: 'Tulip Pink Cantik' },
+            { url: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&h=600&fit=crop&q=80', name: 'Kebun Tulip Belanda' }
+        ];
+
+        function loadFlowerPhotos() {
+            const gallery = document.getElementById('flowerGallery');
+            flowerPhotos.forEach((flower, index) => {
+                setTimeout(() => {
+                    const card = document.createElement('div');
+                    card.className = 'flower-card';
+                    card.style.animation = 'fadeInUp 0.8s ease forwards';
+                    card.style.opacity = '0';
+                    
+                    const img = document.createElement('img');
+                    img.src = flower.url;
+                    img.alt = flower.name;
+                    img.className = 'flower-photo';
+                    
+                    const name = document.createElement('div');
+                    name.className = 'flower-name';
+                    name.textContent = flower.name;
+                    
+                    card.appendChild(img);
+                    card.appendChild(name);
+                    gallery.appendChild(card);
+                }, index * 150);
+            });
+        }
+
+        const wishes = [
+            "Semoga semua impianmu tercapai tahun ini! 🌟",
+            "Semoga kita selalu bersama dalam suka dan duka 💑",
+            "Semoga kamu selalu sehat dan bahagia 🌈",
+            "Semoga cinta kita semakin kuat setiap harinya 💪❤️",
+            "Semoga tahun ini membawa banyak kejutan indah untukmu 🎁",
+            "Semoga senyummu tak pernah hilang dari wajah cantikmu 😊",
+            "Semoga kita bisa melewati banyak ulang tahun bersama 💕"
+        ];
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (musicPlaying) {
+                bgMusic.pause();
+                btn.textContent = '🎵';
+                btn.style.animation = 'none';
+                musicPlaying = false;
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log('Audio play failed:', e);
+                    alert('Klik tombol musik untuk memutar lagu! 🎵');
+                });
+                btn.textContent = '🔊';
+                btn.style.animation = 'pulse 1.5s infinite';
+                musicPlaying = true;
+            }
+        }
+
+        // Auto play music when envelope opens (with user interaction)
+        envelope.addEventListener('click', function() {
+            envelope.classList.add('open');
+            
+            setTimeout(() => {
+                envelopeWrapper.style.display = 'none';
+                mainContent.classList.add('active');
+                bgScene.classList.add('active');
+                loadFlowerPhotos();
+                startFloatingPetals();
+                createStars();
+                createFireworks();
+                
+                // Try to auto-play music
+                bgMusic.play().catch(e => {
+                    console.log('Auto-play blocked, user needs to click music button');
+                });
+                document.getElementById('musicBtn').textContent = '🔊';
+                document.getElementById('musicBtn').style.animation = 'pulse 1.5s infinite';
+                musicPlaying = true;
+            }, 1800);
+        });
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 50 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function startFloatingPetals() {
+            const container = document.getElementById('floatingPetals');
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const petals = ['🌸', '🌺', '🌹', '🌷', '🌼'];
+                petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                petal.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(petal);
+                
+                setTimeout(() => petal.remove(), 8000);
+            }, 400);
+        }
+
+        function showWish() {
+            const wishDisplay = document.getElementById('wishDisplay');
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            wishDisplay.textContent = randomWish;
+            wishDisplay.classList.add('active');
+            
+            createFlowerExplosion();
+        }
+
+        function celebrateMore() {
+            createFireworks();
+            createFlowerExplosion();
+            createFloatingBouquets();
+            setTimeout(() => {
+                alert('🎉 HAPPY BIRTHDAY SAYANG! 🎉\n\n🌹 Seindah bunga mawar 🌹\n🌸 Seharum melati 🌸\n💐 Begitulah cintaku padamu 💐\n\nI Love You So Much! 💕');
+            }, 500);
+        }
+
+        function createFireworks() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.style.position = 'fixed';
+                    firework.style.left = Math.random() * window.innerWidth + 'px';
+                    firework.style.top = Math.random() * window.innerHeight + 'px';
+                    firework.style.fontSize = '35px';
+                    firework.textContent = ['✨', '⭐', '💫', '🌟', '💖'][Math.floor(Math.random() * 5)];
+                    firework.style.zIndex = '1000';
+                    firework.style.animation = 'fadeOut 2.5s ease-out';
+                    document.body.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 2500);
+                }, i * 100);
+            }
+        }
+
+        function createFlowerExplosion() {
+            const flowers = ['🌹', '🌺', '🌸', '🌻', '🌷', '💐', '💝'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.style.position = 'fixed';
+                    flower.style.left = '50%';
+                    flower.style.top = '50%';
+                    flower.style.fontSize = '50px';
+                    flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.zIndex = '1000';
+                    const angle = (Math.PI * 2 * i) / 20;
+                    const distance = 300;
+                    const x = Math.cos(angle) * distance;
+                    const y = Math.sin(angle) * distance;
+                    flower.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${Math.random() * 360}deg)`;
+                    flower.style.transition = 'all 2s ease-out';
+                    flower.style.opacity = '0';
+                    document.body.appendChild(flower);
+                    
+                    setTimeout(() => flower.remove(), 2000);
+                }, i * 60);
+            }
+        }
+
+        function createFloatingBouquets() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const bouquet = document.createElement('div');
+                    bouquet.style.position = 'fixed';
+                    bouquet.style.bottom = '-100px';
+                    bouquet.style.left = Math.random() * 100 + '%';
+                    bouquet.style.fontSize = '60px';
+                    bouquet.textContent = '💐';
+                    bouquet.style.zIndex = '999';
+                    bouquet.style.animation = 'floatUp 4s ease-out';
+                    document.body.appendChild(bouquet);
+                    
+                    setTimeout(() => bouquet.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (musicPlaying) {
+                bgMusic.pause();
+                btn.textContent = '🎵';
+                btn.style.animation = 'none';
+                musicPlaying = false;
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log('Audio play failed:', e);
+                    alert('Klik tombol musik untuk memutar lagu! 🎵');
+                });
+                btn.textContent = '🔊';
+                btn.style.animation = 'pulse 1.5s infinite';
+                musicPlaying = true;
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: scale(0); }
+                to { opacity: 0; transform: scale(2.5); }
+            }
+            @keyframes floatUp {
+                from { 
+                    bottom: -100px; 
+                    opacity: 1;
+                    transform: rotate(0deg);
+                }
+                to { 
+                    bottom: 120vh; 
+                    opacity: 0;
+                    transform: rotate(360deg);
+                }
+            }
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
